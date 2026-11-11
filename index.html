@@ -519,6 +519,80 @@ main section.sec.kited{overflow:visible!important;contain:none!important}
 .kfac{width:40px;height:40px;object-fit:contain}
 img.shirt.kmini{object-fit:contain}
 
+/* v71 · portraits, tactics board, dressing room */
+canvas.pt{display:block;border-radius:50%;background:linear-gradient(160deg,#2a3c50,#101a26);opacity:.55;transition:opacity .25s}
+canvas.pt.ok{opacity:1}
+.ptw{position:relative;width:44px;height:44px;flex:none;display:block}
+.ptw canvas.pt{width:44px;height:44px}
+.ptw .pos{position:absolute;right:-7px;bottom:-4px;width:25px!important;font-size:10px!important;padding:3px 0 2px!important;box-shadow:0 0 0 2px #fff;border-radius:3px}
+.phead{grid-template-columns:44px minmax(0,1fr) auto 34px!important}
+.pcard canvas.ptb{width:84px;height:84px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 16px rgba(0,0,0,.35)}
+.trt{color:#1f6fd0;font-weight:700}
+.trc{display:inline-block;margin:4px 0 2px;padding:3px 8px 2px;border-radius:3px;background:#ffd23f;color:#14202c;font:700 12px/1.2 var(--f-body);letter-spacing:.02em}
+.trbox{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:9px 12px;border-left:3px solid #ffd23f;background:#fff9e3;border-radius:0 4px 4px 0}
+.trbox b{font:700 15px/1.2 var(--f-body);color:#14202c}
+.trbox span{font:400 13.5px/1.35 var(--f-body);color:#4a5562}
+.trbox.rt2{border-left-color:#1f6fd0;background:#eef5ff}
+/* tactics board */
+.tboard{position:relative;margin-top:8px;padding:14px 4px 12px;border-radius:6px;display:flex;flex-direction:column;gap:10px;overflow:hidden;
+ background:repeating-linear-gradient(180deg,#2f9a4c 0 44px,#2a8f45 44px 88px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 60px rgba(0,40,10,.45)}
+.tboard:before{content:"";position:absolute;left:50%;top:-46px;width:92px;height:92px;margin-left:-46px;border:2px solid rgba(255,255,255,.5);border-radius:50%}
+.tboard:after{content:"";position:absolute;left:50%;bottom:0;width:150px;height:44px;margin-left:-75px;border:2px solid rgba(255,255,255,.5);border-bottom:0}
+.tbr{position:relative;z-index:1;display:flex;justify-content:space-evenly;align-items:flex-start}
+.tbp{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;width:62px;min-width:0}
+.tbp canvas.pt{width:50px;height:50px;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.4)}
+.tbp .rt{position:absolute;right:0;top:-4px;min-width:24px;font-size:12px!important;padding:3px 3px 2px!important;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.tbp .tbe{display:block;height:3px;border-radius:2px;margin-top:1px}
+.tbp span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 11.5px/1.15 var(--f-body);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.tbp span.off{color:#ffd23f}
+/* dressing room card */
+.kab .card{display:flex;flex-direction:column;gap:14px}
+.kabm{display:flex;align-items:center;gap:14px}
+.kabm h4{margin:0 0 2px}
+.kabg{--c:#2fae5a;width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e3e8ee 0)}
+.kabg.warn{--c:#e9a400}.kabg.bad{--c:#d63a3a}
+.kabg b{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 19px/1 var(--f-disp);color:#14202c}
+.kabz,.kabp{border-top:1px solid var(--line2,#e6ebf0);padding-top:12px}
+.kabzr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px}
+.kabzr b{font:700 16px/1.25 var(--f-body);color:#14202c}
+.kabzr span{font:700 14px/1.2 var(--f-body);color:#1a8f48;white-space:nowrap}
+.pkq{margin:6px 0 8px;font:italic 600 16px/1.35 Georgia,serif;color:#14202c}
+.pkb{appearance:none;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:1px;width:100%;text-align:left;margin-top:6px;padding:9px 12px;border:0;border-radius:4px;background:#f3f6f9;box-shadow:inset 0 0 0 1px #d3dae1;cursor:pointer}
+.pkb b{font:700 14px/1.3 var(--f-body);color:#1a3151}
+.pkb span{font:600 14px/1.3 var(--f-body);color:#14202c}
+.pkb small{grid-column:1/-1;font:400 12.5px/1.3 var(--f-body);color:#5a6673}
+/* half-time talk */
+#htov{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,12,20,.78);backdrop-filter:blur(3px)}
+#htov[hidden]{display:none}
+.htbox{width:min(100%,380px);background:#12202f;border-radius:8px;padding:18px 16px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;animation:htin .28s ease-out}
+@keyframes htin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.htk{font:700 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#ffd23f}
+.htbox h3{margin:6px 0 4px;font:800 26px/1.1 var(--f-disp);color:#fff;text-transform:uppercase}
+.htbox p{margin:0 0 12px;font:400 14.5px/1.4 var(--f-body);color:rgba(255,255,255,.8)}
+.htb{appearance:none;display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin-top:8px;padding:11px 14px;border:0;border-radius:5px;background:#1d3147;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;color:#fff}
+.htb:active{background:#27425f}
+.htb b{font:700 16px/1.2 var(--f-body)}
+.htb span{font:italic 400 14px/1.3 Georgia,serif;color:rgba(255,255,255,.78)}
+/* man of the match, awards */
+.mmom{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 14px;border-radius:6px;background:linear-gradient(120deg,#1d3147,#12202f);box-shadow:inset 0 0 0 1px rgba(255,210,63,.45)}
+.mmom canvas.pt{width:64px;height:64px;box-shadow:0 0 0 2px #ffd23f}
+.mmom div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mmom .lbl{color:#ffd23f}
+.mmom b{font:800 20px/1.15 var(--f-disp);color:#fff}
+.mmn{font:600 13.5px/1.2 var(--f-body);color:rgba(255,255,255,.8)}
+.awl{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.aw{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:5px;background:#fff9e3;box-shadow:inset 0 0 0 1px #f0d98a}
+.aw canvas.pt,.awi{width:48px;height:48px;flex:none;border-radius:50%}
+.awi{background:radial-gradient(circle at 50% 40%,#ffe58a,#e0a800)}
+.aw div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.awk{font:700 11.5px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#8a6a00}
+.aw b{font:700 16px/1.2 var(--f-body);color:#14202c}
+.awt{font:400 13px/1.25 var(--f-body);color:#4a5562}
+/* a short fade when the tab changes */
+main.tabin>*{animation:tabin .22s ease-out both}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main.tabin>*,.htbox{animation:none}}
+
 .csh-pg{font:700 12px/1.2 var(--f-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:14px 0 6px}
 
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1322,7 +1396,7 @@ function teamStr(club){
  const ob=club.ox?TRN[club.ox.tr|0][1]:0;return{att:.45*A+.4*M+.15*D+f.a+m.a+ob,def:.45*D+.25*M+.3*GK+f.d+m.d+ob,xi,gk:GK};
 }
 function lambdas(sh,sa,neu){const k=15;return[clamp((neu?1.3:1.45)*Math.exp((sh.att-sa.def)/k),.15,4.2),clamp((neu?1.3:1.12)*Math.exp((sa.att-sh.def)/k),.15,4.2)]}
-function pickScorer(club,xi){const by=idMap(club),w=[];for(const pos of ['ST','MF','AB'])for(const id of xi[pos]){const p=by[id];if(p)w.push([p,pos==='ST'?5:pos==='MF'?2:.6])}return wpick(w)||club.sq[0]}
+function pickScorer(club,xi){const by=idMap(club),w=[];for(const pos of ['ST','MF','AB'])for(const id of xi[pos]){const p=by[id];if(p)w.push([p,(pos==='ST'?5:pos==='MF'?2:.6)*trW(p)])}return wpick(w)||club.sq[0]}
 function goalBy(p,comp){if(!p)return;if(comp==='L')p.g++;else p.eg++}
 function needPens(d,hg,ag){return !!d.decide&&hg+d.decide[0]===ag+d.decide[1]}
 function pens(){let a=0,b=0;for(let i=0;i<5;i++){if(Math.random()<.76)a++;if(Math.random()<.76)b++}while(a===b){if(Math.random()<.76)a++;if(Math.random()<.76)b++}return[a,b]}
@@ -1603,7 +1677,7 @@ function miniTable(rows,qual,zc,offset=0){
 
 function prow(p,slot){
  const warn=slot&&slot!==p.pos?` · <span class="warn">spielt ${slot}</span>`:'';
- return`<button class="prow" data-act="player" data-id="${p.id}"><span class="pos ${p.pos}">${p.pos}</span><span class="who"><span class="nm">${esc(p.n)}</span><span class="sub">${flag(p.nat)}<span>${p.age} J · Pot. ${p.pot} · ${p.g+p.eg} Tore${p.loan?' · <span class="warn">Leihe</span>':''}${amTag(p)}${warn}</span></span></span><span class="mw"><b>${fmt(val(p))}</b><span class="en" title="Energie ${Math.round(p.en)} %"><i style="width:${p.en}%;background:${p.en>70?'var(--grn)':p.en>45?'var(--yel)':'var(--red)'}"></i></span></span><span class="rt ${tier(p.r)}">${p.r}</span></button>`;
+ return`<button class="prow" data-act="player" data-id="${p.id}"><span class="ptw">${ptHtml(p,"")}<span class="pos ${p.pos}">${p.pos}</span></span><span class="who"><span class="nm">${esc(p.n)}</span><span class="sub">${flag(p.nat)}<span>${p.age} J · Pot. ${p.pot} · ${p.g+p.eg} Tore${p.loan?' · <span class="warn">Leihe</span>':''}${amTag(p)}${trTag(p)}${warn}</span></span></span><span class="mw"><b>${fmt(val(p))}</b><span class="en" title="Energie ${Math.round(p.en)} %"><i style="width:${p.en}%;background:${p.en>70?'var(--grn)':p.en>45?'var(--yel)':'var(--red)'}"></i></span></span><span class="rt ${tier(p.r)}">${p.r}</span></button>`;
 }
 function vSquad(){
  const u=U(),xi=uXI(),st=teamStr(u),by=idMap(u),ids=new Set(POS.flatMap(k=>xi[k]));
@@ -1636,7 +1710,7 @@ function vMarket(){
  <div class="chips"><button class="chip ${!f.loan?'on':''}" data-act="mktLoan" data-v="0">Kaufen</button><button class="chip ${f.loan?'on':''}" data-act="mktLoan" data-v="1">Ausleihen</button></div>
  <label><input type="checkbox" id="afford" data-act="afford" ${f.afford?'checked':''}> Nur bezahlbare Spieler (${fmt(S.money)})</label></div>
  <p class="note">Dein Ansehen liegt bei ${Math.round(u.q)}. Kaufen kannst du Spieler bis Stärke ${Math.round(u.q)+8}. Ausleihen geht bis Stärke ${Math.round(u.q)+12} – über ${Math.round(u.q)+8} aber nur Talente bis 24 Jahre, und nie die Stammspieler eines Vereins. Du hast ${u.sq.filter(x=>x.loan).length} von ${LOANMAX} Leihspielern.</p>`)}
- ${sec(`Angebote · ${list.length}`,'',`<div class="plist">${list.length?PHEAD(f.loan?'Leihgebühr':'Ablöse'):''}${list.map(({p,c,price})=>`<button class="prow" data-act="mplayer" data-id="${p.id}" data-c="${c.id}"><span class="pos ${p.pos}">${p.pos}</span><span class="who"><span class="nm">${esc(p.n)}</span><span class="sub">${flag(p.nat)}<span>${p.age} J · Pot. ${potGuess(p)} · ${esc(c.name)}</span></span></span><span class="pr" style="${price>S.money?'color:var(--red)':''}">${fmt(price)}</span><span class="rt ${tier(p.r)}">${p.r}</span></button>`).join('')||'<p class="note">Keine Spieler für diese Filter.</p>'}</div>`)}`;
+ ${sec(`Angebote · ${list.length}`,'',`<div class="plist">${list.length?PHEAD(f.loan?'Leihgebühr':'Ablöse'):''}${list.map(({p,c,price})=>`<button class="prow" data-act="mplayer" data-id="${p.id}" data-c="${c.id}"><span class="ptw">${ptHtml(p,"")}<span class="pos ${p.pos}">${p.pos}</span></span><span class="who"><span class="nm">${esc(p.n)}</span><span class="sub">${flag(p.nat)}<span>${p.age} J · Pot. ${potGuess(p)} · ${esc(c.name)}</span></span></span><span class="pr" style="${price>S.money?'color:var(--red)':''}">${fmt(price)}</span><span class="rt ${tier(p.r)}">${p.r}</span></button>`).join('')||'<p class="note">Keine Spieler für diese Filter.</p>'}</div>`)}`;
 }
 
 function vLiga(){
@@ -1722,16 +1796,16 @@ function vSheet(){
   if(slot){const bench=u.sq.filter(x=>!inXI(x.id)).sort((a,b)=>(a.pos===slot?0:1)-(b.pos===slot?0:1)||b.r-a.r);swaps=`<div class="lbl">Auswechseln gegen</div><div class="swaps">${bench.map(x=>`<button class="swap" data-act="swap" data-a="${x.id}" data-b="${p.id}"><span class="pos ${x.pos}">${x.pos}</span><span>${esc(x.n)} · ${Math.round(x.en)} % Energie</span><b>${x.r}</b></button>`).join('')||'<p class="note">Keine Ersatzspieler.</p>'}</div>`}
   else{const st=POS.flatMap(k=>xi[k].map(id=>({q:u.sq.find(x=>x.id===id),k}))).filter(x=>x.q).sort((a,b)=>(a.k===p.pos?0:1)-(b.k===p.pos?0:1)||a.q.r-b.q.r);swaps=`<div class="lbl">Einwechseln für</div><div class="swaps">${st.map(({q,k})=>`<button class="swap" data-act="swap" data-a="${p.id}" data-b="${q.id}"><span class="pos ${k}">${k}</span><span>${esc(q.n)} · ${Math.round(q.en)} % Energie</span><b>${q.r}</b></button>`).join('')}</div>`}
   const offer=sh.offer?`<div class="msg">${esc(C(sh.offer.c).name)} bietet ${fmt(sh.offer.price)}.</div><div class="btnrow"><button class="btn grn" data-act="sellDo">Verkaufen</button><button class="btn sec" data-act="sellNo">Ablehnen</button></div>`:`<div class="btnrow"><button class="btn sec" data-act="sellAsk">Angebot einholen</button></div>`;
-  body=`<div class="pcard">${shirt(u)}<div class="who"><h3><span class="pos ${p.pos}">${p.pos}</span>${esc(p.n)}</h3><p class="note">${flag(p.nat)}${p.age} Jahre · ${NATIONS[p.nat].n} · ${slot?`Startelf (${POSN[slot]})`:'Ersatzbank'}</p></div><div class="pmw"><span>Marktwert</span><b>${tmv(val(p))}</b><i>${esc(u.name)}</i></div></div>
+  body=`<div class="pcard">${ptBig(p,u)}<div class="who"><h3><span class="pos ${p.pos}">${p.pos}</span>${esc(p.n)}</h3>${trChip(p)}<p class="note">${flag(p.nat)}${p.age} Jahre · ${NATIONS[p.nat].n} · ${slot?`Startelf (${POSN[slot]})`:'Ersatzbank'}</p></div><div class="pmw"><span>Marktwert</span><b>${tmv(val(p))}</b><i>${esc(u.name)}</i></div></div>
   <div class="kv"><div><span class="lbl">Stärke</span><b>${p.r}</b></div><div><span class="lbl">Potenzial</span><b>${p.pot}</b></div><div><span class="lbl">Energie</span><b>${Math.round(p.en)}%</b></div><div><span class="lbl">Marktwert</span><b style="font-size:19px">${fmt(val(p))}</b></div><div><span class="lbl">Gehalt/Saison</span><b style="font-size:19px">${fmt(wage(p))}</b></div><div><span class="lbl">Einsätze · Tore</span><b>${p.ap} · ${p.g+p.eg}</b></div></div>
   ${sh.msg?`<div class="msg ${sh.msgc||''}">${esc(sh.msg)}</div>`:''}
-  ${amSheet(p)}${devChart(p)}<div class="lbl">Training</div><div class="btnrow"><button class="btn" data-act="train" ${canTrain?'':'disabled'}>+1 Stärke · ${cost} TP</button></div><p class="note">Du hast ${Math.floor(S.tp)} Trainingspunkte. ${p.r>=p.pot?'Über dem Potenzial kostet Training 3 Punkte.':'Bis zum Potenzial kostet ein Punkt Stärke 1 TP.'}</p>
+  ${trSheet(p)}${amSheet(p)}${devChart(p)}<div class="lbl">Training</div><div class="btnrow"><button class="btn" data-act="train" ${canTrain?'':'disabled'}>+1 Stärke · ${cost} TP</button></div><p class="note">Du hast ${Math.floor(S.tp)} Trainingspunkte. ${p.r>=p.pot?'Über dem Potenzial kostet Training 3 Punkte.':'Bis zum Potenzial kostet ein Punkt Stärke 1 TP.'}</p>
   ${swaps}${p.loan?loanInBlockOwn(p):'<div class="lbl">Transfer</div>'+offer+loanBlock(sh,p)}<button class="btn sec" data-act="closeSheet">Schließen</button>`;
  }else{
   const c=C(sh.c),p=c.sq.find(x=>x.id===sh.id);
   if(!p){body=`${sh.msg?`<div class="msg ${sh.msgc||''}">${esc(sh.msg)}</div>`:''}<button class="btn sec" data-act="closeSheet">Schließen</button>`}
   else{const price=buyPrice(p,clubThr(c));
-  body=`<div class="pcard">${shirt(c)}<div class="who"><h3><span class="pos ${p.pos}">${p.pos}</span>${esc(p.n)}</h3><p class="note">${flag(p.nat)}${p.age} Jahre · ${NATIONS[p.nat].n} · ${esc(c.name)}</p></div><div class="pmw"><span>Marktwert</span><b>${tmv(val(p))}</b><i>Ablöse ${fmt(price)}</i></div></div>
+  body=`<div class="pcard">${ptBig(p,c)}<div class="who"><h3><span class="pos ${p.pos}">${p.pos}</span>${esc(p.n)}</h3>${trChip(p)}<p class="note">${flag(p.nat)}${p.age} Jahre · ${NATIONS[p.nat].n} · ${esc(c.name)}</p></div><div class="pmw"><span>Marktwert</span><b>${tmv(val(p))}</b><i>Ablöse ${fmt(price)}</i></div></div>
   <div class="kv"><div><span class="lbl">Stärke</span><b>${p.r}</b></div><div><span class="lbl">Potenzial</span><b>${potGuess(p)}</b></div><div><span class="lbl">Tore</span><b>${p.g+p.eg}</b></div><div><span class="lbl">Ablöse</span><b style="font-size:19px">${fmt(price)}</b></div><div><span class="lbl">Gehalt/Saison</span><b style="font-size:19px">${fmt(wage(p))}</b></div><div><span class="lbl">Dein Konto</span><b style="font-size:19px;color:${S.money>=price?'var(--grn)':'var(--red)'}">${fmt(S.money)}</b></div></div>
   ${sh.msg?`<div class="msg ${sh.msgc||''}">${esc(sh.msg)}</div>`:''}
   <div class="btnrow"><button class="btn" data-act="buyDo" ${S.money<price?'disabled':''}>Kaufen · ${fmt(price)}</button><button class="btn sec" data-act="closeSheet">Schließen</button></div>${loanInBlockMkt(sh,p,c)}`}
@@ -1745,7 +1819,7 @@ function vSummary(){
  const stTxt=s.st?`${CUPS[s.st.k].name}: ${s.st.stage==='Sieger'?'Titel gewonnen!':s.st.stage==='Gruppe'?'Aus in der Gruppenphase':s.st.stage==='Ligaphase'?'Aus in der Ligaphase':s.st.stage==='Play-offs'?'bis in die Play-offs':`bis ins ${s.st.stage}`}`:'Nicht im Europapokal';
  return`<div class="ov sum"><main><div class="wrap">
  <div class="title" style="min-height:clamp(220px,50vw,340px)"><img src="${IMG.hero}" alt=""><h2 class="sumhead"><small>Saisonbilanz ${s.sl}</small>${s.title?'Meister!':`Platz ${s.upos}`}</h2></div>
- <p class="lead">${esc(U().name)} beendet die Saison ${s.sl} auf Platz ${s.upos} in der ${s.ln||NATIONS[s.nat].lg}. Ziel war Platz ${s.target}. ${s.title?'':`Meister wurde ${esc(C(s.champ).name)}.`}</p>${pySumHtml(s)}${amSumHtml(s)}${s.title||(s.st&&s.st.stage==='Sieger')?`<div class="btnrow v3go">${s.title?'<button class="btn big" data-act="v3" data-w="party" data-k="lg">Meisterfeier in 3D</button><button class="btn big sec" data-act="shareTitle" data-k="lg">Titel teilen</button>':''}${s.st&&s.st.stage==='Sieger'?`<button class="btn big" data-act="v3" data-w="party" data-k="${s.st.k}">Pokalfeier in 3D</button><button class="btn big sec" data-act="shareTitle" data-k="${s.st.k}">Pokal teilen</button>`:''}</div>`:''}
+ <p class="lead">${esc(U().name)} beendet die Saison ${s.sl} auf Platz ${s.upos} in der ${s.ln||NATIONS[s.nat].lg}. Ziel war Platz ${s.target}. ${s.title?'':`Meister wurde ${esc(C(s.champ).name)}.`}</p>${pySumHtml(s)}${amSumHtml(s)}${awSumHtml(s)}${s.title||(s.st&&s.st.stage==='Sieger')?`<div class="btnrow v3go">${s.title?'<button class="btn big" data-act="v3" data-w="party" data-k="lg">Meisterfeier in 3D</button><button class="btn big sec" data-act="shareTitle" data-k="lg">Titel teilen</button>':''}${s.st&&s.st.stage==='Sieger'?`<button class="btn big" data-act="v3" data-w="party" data-k="${s.st.k}">Pokalfeier in 3D</button><button class="btn big sec" data-act="shareTitle" data-k="${s.st.k}">Pokal teilen</button>`:''}</div>`:''}
  ${sec('Vorstand','',`<p class="lead">Vertrauen ${s.dt>=0?'+':''}${s.dt} → <b style="color:${s.trust<30?'var(--red)':'var(--grn)'}">${s.trust}%</b></p>${meter(s.trust)}`)}
  ${sec('Europa','',`<p class="lead">${stTxt}</p><div class="hist">${CUPK.map(k=>`<div><span>${CUPS[k].name}</span><span>${s.cups[k]!=null?esc(C(s.cups[k]).name):'–'}</span></div>`).join('')}</div>
  <p class="note">5-Jahres-Wertung ${NATIONS[s.nat].n}: Platz ${s.rankBefore} → ${s.rankAfter}. Nächste Saison: ${s.nq?`<b style="color:${CUPS[s.nq].col}">${CUPS[s.nq].name}</b>`:'kein Europapokal'}.</p>`)}
@@ -2867,7 +2941,7 @@ function step(){
   if(!MS.ev.has(MS.min)){for(const [k,l] of [['u',lu],['o',lo]]){if(Math.random()<.05*l+.02){t[k].sh++;if(Math.random()<.34)t[k].on++}if(Math.random()<.035*Math.sqrt(l)+.012)t[k].co++}
    if(Math.random()<.013){const k=Math.random()<.5?'u':'o',club=k==='u'?U():oppClub(),p=xiPick(club,k==='u'?myXI():opXI());if(p){t[k].yc++;mlog(`Gelbe Karte für ${p.n} (${club.name}).`,'')}}}}
  const u=U(),drain=S.ment==='off'?.2:S.ment==='def'?.14:.17;
- for(const p of u.sq)if(inXI(p.id))p.en=clamp(p.en-drain,0,100);
+ for(const p of u.sq)if(inXI(p.id))p.en=clamp(p.en-drain*trEn(p),0,100);
  if(MS.min%10===0)recalc();
  const e=MS.ev.get(MS.min);
  if(e){if(e==='defx'){autoScene('def')}else if(S.inter&&MS.speed!=='end'){startScene(e);return}else autoScene(e)}
@@ -7346,7 +7420,7 @@ function vClubSheet(id){const c=C(id);if(!c||!c.sq)return'';const me=id===S.user
  const rv=typeof rivalOf==='function'?rivalOf(id):null;
  const box=(l,v)=>`<div><span class="lbl">${l}</span><b>${v}</b></div>`;
  const grp=POS.map(k=>{const L=sq.filter(p=>p.pos===k).sort((a,b)=>b.r-a.r);if(!L.length)return'';
-  return`<div class="csh-pg">${POSN[k]}</div>`+L.map(p=>`<button class="prow" data-act="${me?'player':'mplayer'}" data-id="${p.id}" data-c="${id}"><span class="pos ${p.pos}">${p.pos}</span><span class="who"><span class="nm">${esc(p.n)}</span><span class="sub">${flag(p.nat)}<span>${p.age} J · Pot. ${me?p.pot:potGuess(p)} · ${p.g+(p.eg||0)} Tore</span></span></span><span class="pr">${fmt(val(p))}</span><span class="rt ${tier(p.r)}">${p.r}</span></button>`).join('')}).join('');
+  return`<div class="csh-pg">${POSN[k]}</div>`+L.map(p=>`<button class="prow" data-act="${me?'player':'mplayer'}" data-id="${p.id}" data-c="${id}"><span class="ptw">${ptHtml(p,"")}<span class="pos ${p.pos}">${p.pos}</span></span><span class="who"><span class="nm">${esc(p.n)}</span><span class="sub">${flag(p.nat)}<span>${p.age} J · Pot. ${me?p.pot:potGuess(p)} · ${p.g+(p.eg||0)} Tore</span></span></span><span class="pr">${fmt(val(p))}</span><span class="rt ${tier(p.r)}">${p.r}</span></button>`).join('')}).join('');
  return`<div class="csh-head">${crest(c,'lg')}<div><h3>${esc(c.name)}</h3><p class="note" style="margin:4px 0 0">${flag(c.nat)}${esc(pyLeagueName(c))} · ${esc(N.n||'')}${me?' · Dein Verein':''}</p></div></div>
  <div class="kv">${box('Platz',row?pos+1:'–')}${box('Pkt',row?row.pts:'–')}${box('Tore',row?`${row.gf}:${row.ga}`:'–')}${box('Stärke',Math.round(top14(c)))}${box('Marktwert',`<span style="font-size:19px">${fmt(mv)}</span>`)}${box('Ø-Alter',age.toFixed(1).replace('.',','))}</div>
  ${rv!=null&&C(rv)?`<p class="note" style="margin:10px 0 0">Erzrivale: <b>${esc(C(rv).name)}</b></p>`:''}
@@ -9134,7 +9208,7 @@ Object.assign(ACT,{simSeasonAsk:()=>{UI.simAsk=true;render()},simSeasonNo:()=>{U
 
 /* v57: stability. Graphics steps for every 3D view, automatic backups of the save (IndexedDB), save and load as a file,
    a guard when the save can not be written or read, and an error log the player can share. Nothing is sent anywhere. */
-const FIMV='70';
+const FIMV='71';
 /* ---------- error log ---------- */
 const ERRK='fim-errlog';
 function errGet(){try{const a=JSON.parse(localStorage.getItem(ERRK));return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -11009,7 +11083,7 @@ const amTag=p=>!S||!S.am||!isAm()?'':(p.r2?' · <span class="warn">2. Mannschaft
 
 /* ---- the amateur transfer market ---- */
 function amMarket(){if(!S.am||!isAm())return'';const L=amMk(),A=S.am,sp=A.sp[0],u=U();
- const row=(x,i)=>{const p=x.p,hid=x.k==='trial'&&!x.seen,cost=x.fee+x.hand;return`<div class="amrow"><span class="pos ${p.pos}">${p.pos}</span><span class="who"><b>${esc(p.n)}</b><small>${flag(p.nat)}${p.age} Jahre · ${hid?'Stärke ?':`Stärke ${p.r} · Pot. ${p.pot}`}${x.from?` · ${esc(x.from)}`:''}</small></span>
+ const row=(x,i)=>{const p=x.p,hid=x.k==='trial'&&!x.seen,cost=x.fee+x.hand;return`<div class="amrow"><span class="ptw">${ptHtml(p,"")}<span class="pos ${p.pos}">${p.pos}</span></span><span class="who"><b>${esc(p.n)}</b><small>${flag(p.nat)}${p.age} Jahre · ${hid?'Stärke ?':`Stärke ${p.r} · Pot. ${p.pot}`}${x.from?` · ${esc(x.from)}`:''}</small></span>
   <span class="amc"><b>${x.k==='trial'&&!x.seen?'Probetraining':fmt(cost)}</b><small>${x.k==='nb'?`Ablöse ${fmt(x.fee)} + Handgeld`:x.k==='free'?'Handgeld':'Handgeld'}</small></span>
   <span class="amb">${hid?`<button class="btn sm sec" data-act="amMkt" data-a="trial" data-i="${i}">Einladen</button>`:`<button class="btn sm" data-act="amMkt" data-a="sign" data-i="${i}" ${S.money<cost?'disabled':''}>Holen</button>${sp?`<button class="btn sm sec" data-act="amMkt" data-a="job" data-i="${i}" ${S.money<Math.round(cost*.6)?'disabled':''} title="Job bei ${esc(sp.n)}">mit Job · ${fmt(Math.round(cost*.6))}</button>`:''}`}</span></div>`};
  const grp=(k,t,n)=>{const it=L.map((x,i)=>[x,i]).filter(([x])=>x.k===k);return`<div class="lbl">${t}</div><p class="note" style="margin-top:0">${n}</p>${it.length?it.map(([x,i])=>row(x,i)).join(''):'<p class="note">Im Moment niemand.</p>'}`};
@@ -11329,6 +11403,172 @@ ACT.kitRnd=()=>{kPush();const d=kEdK(),R=Math.random,pk=a=>a[(R()*a.length)|0];c
 addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.kc||!UI.kitEd)return;if(!t._kp){t._kp=1;kPush()}kSetVal(t.dataset.kc,t.value);KP.key='';try{kpPlayer()}catch(_){}});
 addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.kc||!UI.kitEd)return;if(!t._kp)kPush();kSetVal(t.dataset.kc,t.value);kDone()});
 
+/* ======================================================================================================
+   v71 · Kabine und Gesichter
+   – 3D portraits of every player (squad, market, player sheet, tactics board, man of the match)
+   – tactics board: the starting eleven on a pitch
+   – traits: about a third of all players have one special quality with a real effect
+   – morale, half-time team talk, press conference before big games, bonus objective per match
+   – match ratings, man of the match, season awards
+   ====================================================================================================== */
+
+/* ---------- traits (derived from the player id, so old saves get them too) ---------- */
+const TRT={kn:['Knipser','Trifft häufiger als andere Spieler'],sm:['Spielmacher','In der Startelf: mehr Angriffsstärke für die Mannschaft'],ac:['Abwehrchef','In der Startelf: mehr Abwehrstärke für die Mannschaft'],
+ rh:['Rückhalt','In der Startelf: mehr Abwehrstärke für die Mannschaft'],fs:['Führungsspieler','Niederlagen drücken weniger auf die Stimmung'],dl:['Dauerläufer','Verliert im Spiel weniger Energie'],
+ ph:['Pokalheld','Stärker in Pokalspielen und Derbys'],pl:['Publikumsliebling','Mehr Zuschauereinnahmen bei Heimspielen']};
+const TRP={TW:['rh','fs','ph','pl','rh'],AB:['ac','fs','dl','ph','pl','ac'],MF:['sm','dl','fs','ph','kn','pl','sm'],ST:['kn','kn','ph','dl','pl','fs']};
+function trOf(p){if(!p||p.pc||p.id==null)return null;const h=Math.imul(p.id|0,2654435761)>>>0;if(h%100>=36)return null;const L=TRP[p.pos]||TRP.MF;return L[(h>>>9)%L.length]}
+const trW=p=>trOf(p)==='kn'?1.8:1,trEn=p=>trOf(p)==='dl'?.6:1;
+function trTag(p){const t=trOf(p);return t?` · <span class="trt">${TRT[t][0]}</span>`:''}
+function trChip(p){const t=trOf(p);return t?`<span class="trc">${TRT[t][0]}</span>`:''}
+function trSheet(p){const t=trOf(p);return(t?`<div class="trbox"><b>${TRT[t][0]}</b><span>${TRT[t][1]}</span></div>`:'')+(p.rn?`<div class="trbox rt2"><b>Ø-Note ${(p.rs/p.rn).toFixed(1)}</b><span>${p.rn} ${p.rn===1?'Spiel':'Spiele'} in dieser Saison${p.lr?` · letztes Spiel ${p.lr.toFixed(1)}`:''}</span></div>`:'')}
+const TRX={cup:false};
+function trCup(){try{if(TRX.cup)return true;if(typeof MS!=='undefined'&&MS&&!MS.over&&MS.d)return MS.d.comp!=='L'||isDerby(MS.d.m.h,MS.d.m.a)}catch(e){}return false}
+
+/* ---------- morale ---------- */
+const mor=()=>S.mor==null?60:S.mor;
+const MORL=[[80,'Euphorisch'],[65,'Sehr gut'],[50,'Gut'],[35,'Angespannt'],[0,'Am Boden']];
+const morLbl=()=>MORL.find(x=>mor()>=x[0])[1];
+const morB=()=>clamp((mor()-55)/18,-2.5,2.5);
+function morAdd(v){if(v>0)v*=clamp((100-mor())/40,.15,1);S.mor=clamp(Math.round(mor()+v),5,100)}
+
+{const ts=teamStr;teamStr=function(club){const r=ts(club);try{if(!club||!r||!r.xi)return r;const by=idMap(club),cup=trCup();let a=0,d=0;
+  for(const pos of POS)for(const id of r.xi[pos]||[]){const t=trOf(by[id]);if(!t)continue;if(t==='sm')a+=.9;else if(t==='ac'||t==='rh')d+=.9;else if(t==='ph'&&cup){a+=.5;d+=.5}}
+  a=Math.min(a,2.2);d=Math.min(d,2.2);
+  if(club.id===S.user){const m=morB();a+=m;d+=m;if(typeof MS!=='undefined'&&MS&&!MS.over&&MS.talk){a+=MS.talk;d+=MS.talk}}
+  else if(S.pk&&S.pk.evi===S.evi&&S.pk.a==='c'&&S.pk.opp===club.id){a+=1;d+=1}
+  return{...r,att:r.att+a,def:r.def+d}}catch(e){return r}}}
+{const sm=simMatch;simMatch=function(d){TRX.cup=!!(d&&d.m&&(d.comp!=='L'||isDerby(d.m.h,d.m.a)));try{return sm.apply(this,arguments)}finally{TRX.cup=false}}}
+
+/* ---------- bonus objective for the next match ---------- */
+const BOZ={w:['Gewinne das Spiel',1.2],w2:['Gewinne mit zwei Toren Unterschied',2.4],cs:['Bleib ohne Gegentor',2],g3:['Erziele drei Tore',2.8],nl:['Verliere nicht',1.4]};
+function uMatch(){const ev=CAL[S.evi];if(!ev)return null;try{return collect(ev).find(isU)||null}catch(e){return null}}
+function bzGet(){const d=uMatch();if(!d)return null;if(S.bz&&S.bz.evi===S.evi&&S.bz.s===S.season)return S.bz;
+ const uh=d.m.h===S.user,su=teamStr(U()),so=teamStr(C(uh?d.m.a:d.m.h)),df=(su.att+su.def)-(so.att+so.def),L=df<-6?['nl','w','cs']:df>6?['w2','g3','cs']:['w','cs','w2'];
+ const k=L[(S.evi*7+S.season*3+(S.user|0))%L.length];S.bz={evi:S.evi,s:S.season,k,rw:Math.max(300,prizeR(TFU()*BOZ[k][1]*1e5))};return S.bz}
+function bzOk(k,ug,og){return k==='w'?ug>og:k==='w2'?ug-og>=2:k==='cs'?og===0:k==='g3'?ug>=3:ug>=og}
+
+/* ---------- press conference before derbies, finals and knock-out ties ---------- */
+const PKQ=['Wie gehen Sie in dieses Spiel?','Was erwarten Sie von Ihrer Mannschaft?','Der Druck ist groß. Was sagen Sie den Fans?'];
+const PKA={a:['Selbstbewusst','„Wir gewinnen dieses Spiel.“','Hebt die Stimmung. Geht das Spiel verloren, kostet es Vertrauen.'],b:['Respektvoll','„Der Gegner ist stark, wir sind vorbereitet.“','Der Vorstand schätzt die ruhigen Töne.'],c:['Provokant','„Die sollen sich warm anziehen.“','Heizt Fans und Kabine an – aber auch den Gegner.']};
+function pkDue(){const d=uMatch();if(!d)return null;return(d.neutral||d.tie||isDerby(d.m.h,d.m.a))?d:null}
+ACT.pkAns=x=>{const d=pkDue();if(!d||(S.pk&&S.pk.evi===S.evi&&S.pk.s===S.season))return;const a=x.a;if(!PKA[a])return;S.pk={evi:S.evi,s:S.season,a,opp:d.m.h===S.user?d.m.a:d.m.h};
+ if(a==='a')morAdd(3);else if(a==='b')S.trust=clamp(S.trust+1,0,100);else morAdd(5);save();render()};
+
+/* ---------- ratings, man of the match, results feed morale, objective and press conference ---------- */
+let GSN=null;
+const gSum=p=>(p.g|0)+(p.eg|0);
+function gSnap(){GSN={};for(const p of U().sq)GSN[p.id]=gSum(p)}
+function rateMatch(ug,og){const u=U(),xi=uXI(),ids=POS.flatMap(k=>xi[k]||[]),by=idMap(u),L=ids.map(id=>by[id]).filter(Boolean);if(!L.length)return null;
+ const avg=L.reduce((a,p)=>a+p.r,0)/L.length,base=6.4+(ug>og?.6:ug<og?-.6:0)+clamp((ug-og)*.15,-.6,.6);let best=null;
+ for(const p of L){const g=GSN&&GSN[p.id]!=null?Math.max(0,gSum(p)-GSN[p.id]):0;
+  let n=base+g*.9+(p.r-avg)*.035+gauss()*.45;if((p.pos==='TW'||p.pos==='AB')&&og===0)n+=.5;if(p.pos==='TW'&&og>=3)n-=.5;n=clamp(Math.round(n*10)/10,3,10);
+  p.rs=(p.rs||0)+n;p.rn=(p.rn|0)+1;p.lr=n;if(!best||n>best.n)best={id:p.id,nm:p.n,n,g}}
+ return best}
+const rAvg=p=>p&&p.rn?p.rs/p.rn:0;
+{const ar=applyResult;applyResult=function(d,hg,ag,pen,sh,sa){const m=d.m,uh=m.h===S.user,ua=m.a===S.user;if(!uh&&!ua)return ar.apply(this,arguments);
+  const t0=(S.fin&&S.fin.in&&S.fin.in.Tickets)||0,by=idMap(U()),xi=uXI(),tr=POS.flatMap(k=>xi[k]||[]).map(id=>trOf(by[id]));
+  const r=ar.apply(this,arguments);
+  try{const ug=uh?hg:ag,og=uh?ag:hg,big=d.comp!=='L'||isDerby(m.h,m.a);let w=ug>og,l=ug<og;if(pen&&ug===og){const up=uh?pen[0]:pen[1],op=uh?pen[1]:pen[0];w=up>op;l=!w}
+   let dm=w?(big?6:4):l?(big?-7:-5):(sh&&sa&&((uh?sh.att+sh.def-sa.att-sa.def:sa.att+sa.def-sh.att-sh.def)>8)?-1:1);if(dm<0&&tr.includes('fs'))dm=Math.ceil(dm/2);morAdd(dm);
+   const np=tr.filter(x=>x==='pl').length,t1=(S.fin.in.Tickets||0)-t0;if(np&&t1>0)earn('Tickets',Math.round(t1*.03*Math.min(np,3)));
+   if(S.pk&&S.pk.evi===S.evi&&S.pk.s===S.season&&!S.pk.done){S.pk.done=1;if(S.pk.a==='a'){if(l){S.trust=clamp(S.trust-2,0,100);morAdd(-2)}else if(w)S.trust=clamp(S.trust+1,0,100)}
+    if(S.pk.a==='c'&&uh&&t1>0)earn('Tickets',Math.round(t1*.15))}
+   const b=S.bz;if(b&&b.evi===S.evi&&b.s===S.season&&b.done==null){b.done=bzOk(b.k,ug,og)?1:0;if(b.done){earn('Bonusziele',b.rw);morAdd(2);news(`Bonusziel erreicht. Prämie ${fmt(b.rw)}.`,'g')}}
+   const best=rateMatch(ug,og);if(best&&S.res[0]){S.res[0].mom=best;S.mom=best}gSnap()}catch(e){}
+  return r}}
+{const ss=startSeason;startSeason=function(){const r=ss.apply(this,arguments);try{S.mor=Math.round((mor()+60)/2);S.bz=null;S.pk=null;GSN=null}catch(e){}return r}}
+
+/* ---------- half-time team talk (only in matches you play yourself) ---------- */
+const HTA={lob:['Loben','„Genau so weiter!“'],ruh:['Ruhig bleiben','„Wir bleiben bei unserem Plan.“'],laut:['Laut werden','„Das reicht nicht!“']};
+function htOpen(){MS.ht=1;MS.paused=true;clearTimeout(MS.tmr);const ug=MS.uh?MS.hg:MS.ag,og=MS.uh?MS.ag:MS.hg,st=ug>og?'Ihr führt zur Pause.':ug<og?'Ihr liegt zur Pause zurück.':'Zur Pause steht es unentschieden.';
+ let o=$('#htov');if(!o){o=document.createElement('div');o.id='htov';$('#mov').appendChild(o)}
+ o.innerHTML=`<div class="htbox"><div class="htk">Halbzeit · ${MS.hg}:${MS.ag}</div><h3>Kabinenansprache</h3><p>${st}</p><p><span>Stimmung</span>: <b>${morLbl()}</b></p>${Object.entries(HTA).map(([k,[n,q]])=>`<button class="htb" data-ht="${k}"><b>${n}</b><span>${q}</span></button>`).join('')}</div>`;o.hidden=false;
+ if(!o._w){o._w=1;o.addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(b)htPick(b.dataset.ht)})}}
+function htPick(k){if(!MS||MS.over)return;const ug=MS.uh?MS.hg:MS.ag,og=MS.uh?MS.ag:MS.hg,s=Math.sign(ug-og),hi=mor()>=65;let v,t;
+ if(k==='lob'){v=s>0?1.5+(hi?.5:0):s===0?.5:-1;t=v>0?'Die Mannschaft nimmt das Lob mit auf den Platz.':'Lob beim Rückstand – einige wirken ratlos.'}
+ else if(k==='ruh'){v=.8;t='Die Mannschaft wirkt gefasst und geht konzentriert in die zweite Halbzeit.'}
+ else{const ok=s<0?Math.random()<.72:s===0?Math.random()<.55:false;v=ok?(s<0?2.5:1.3):-1;t=ok?'Die Ansprache sitzt – die Mannschaft kommt wie verwandelt aus der Kabine.':s>0?'Laute Worte bei einer Führung – die Mannschaft ist verunsichert.':'Die laute Ansprache verpufft, einige Spieler wirken verunsichert.'}
+ MS.talk=v;mlog(t,v>0?'h':'r');const o=$('#htov');if(o)o.hidden=true;recalc();MS.paused=false;paint();run()}
+{const st=step;step=function(){st.apply(this,arguments);try{if(MS&&!MS.over&&!MS.ht&&MS.min>=45&&MS.min<70&&S.inter&&MS.speed!=='end'&&!MS.paused&&!MS.subView&&!MS.so&&$('#hl').hidden)htOpen()}catch(e){}}}
+{const om=openMatch;openMatch=function(){const o=$('#htov');if(o)o.hidden=true;const m=$('#mmom');if(m)m.remove();try{if(!GSN)gSnap()}catch(e){}return om.apply(this,arguments)}}
+{const em=endMatch;endMatch=function(){const was=MS&&MS.over;const r=em.apply(this,arguments);try{if(MS&&MS.over&&!was){const b=S.res[0]&&S.res[0].mom,old=$('#mmom');if(old)old.remove();
+   if(b){const p=U().sq.find(x=>x.id===b.id),el=document.createElement('div');el.id='mmom';el.className='mmom';
+    el.innerHTML=`${p?ptHtml(p,S.user,112,'ptm'):''}<div><span class="lbl">Spieler des Spiels</span><b>${esc(b.nm)}</b><span class="mmn">Note ${b.n.toFixed(1)}${b.g?` · ${b.g} ${b.g===1?'Tor':'Tore'}`:''}</span></div>`;
+    const st=$('#mstats');st.parentNode.insertBefore(el,st);ptPaint()}
+   const z=S.bz;if(z&&z.evi===S.evi&&z.done!=null){const e2=$('#mres2');e2.textContent+=' · '+i18nTr(z.done?'Bonusziel erreicht':'Bonusziel verfehlt')}}}catch(e){}return r}}
+
+/* ---------- season awards ---------- */
+{const es=endSeason;endSeason=function(){let aw=null;try{const u=U(),A=[],need=Math.max(3,Math.round(Math.max(...u.sq.map(p=>p.rn|0),0)*.4));
+   const cand=u.sq.filter(p=>(p.rn|0)>=need),pos=cand.slice().sort((a,b)=>rAvg(b)-rAvg(a))[0];
+   if(pos)A.push({k:'Spieler der Saison',id:pos.id,n:pos.n,t:`Ø-Note ${rAvg(pos).toFixed(2)} in ${pos.rn} Spielen`});
+   const tal=cand.filter(p=>p.age<=21&&p!==pos).sort((a,b)=>rAvg(b)-rAvg(a))[0];if(tal)A.push({k:'Talent der Saison',id:tal.id,n:tal.n,t:`${tal.age} Jahre · Ø-Note ${rAvg(tal).toFixed(2)}`});
+   let top=null,tc=null;for(const r of leagueTable(ULI())){const c=C(r.id);for(const p of c.sq||[])if((p.g|0)>0&&(!top||p.g>top.g)){top=p;tc=c}}
+   if(top)A.push({k:'Torschützenkönig der Liga',id:tc.id===S.user?top.id:null,n:top.n,t:`${top.g} Tore · ${tc.name}`,me:tc.id===S.user});
+   aw=A}catch(e){}
+  const r=es.apply(this,arguments);
+  try{if(aw&&aw.length&&S.summary){S.summary.aw=aw;if(aw.some(a=>a.me)){S.trust=clamp(S.trust+3,0,100);morAdd(4)}}for(const c of S.clubs)if(c&&c.sq)for(const p of c.sq){if(p.rn){p.rs=0;p.rn=0}}GSN=null}catch(e){}
+  return r}}
+function awSumHtml(s){if(!s||!s.aw||!s.aw.length)return'';const u=U();return`<div class="lbl">Auszeichnungen</div><div class="awl">${s.aw.map(a=>{const p=a.id!=null?u.sq.find(x=>x.id===a.id):null;
+ return`<div class="aw">${p?ptHtml(p,S.user,96,'pta'):'<span class="awi"></span>'}<div><span class="awk">${a.k}</span><b>${esc(a.n)}</b><span class="awt">${esc(a.t)}</span></div></div>`}).join('')}</div>`}
+
+/* ---------- 3D portraits ---------- */
+const PT={sc:null,cam:null,cache:new Map(),q:[],on:0,ok:null,ix:null,sig:new Map()};
+function ptScene(){if(PT.sc)return true;if(PT.ok===false)return false;
+ try{if(typeof r3Init!=='function'||!r3Init()||!v3dGL())throw new Error('no 3d');const T=THREE,sc=new T.Scene();
+  sc.add(new T.HemisphereLight(0xe6eeff,0x3a302a,.95));const key=new T.DirectionalLight(0xfff2e2,2.1);key.position.set(1.6,2.6,3.2);sc.add(key);
+  const rim=new T.DirectionalLight(0x9cc6ff,1.5);rim.position.set(-2.6,2.2,-3);sc.add(rim);const fill=new T.DirectionalLight(0xffffff,.45);fill.position.set(-2.5,.8,2.5);sc.add(fill);
+  PT.sc=sc;PT.cam=new T.PerspectiveCamera(22,1,.1,20);PT.ok=true;return true}catch(e){PT.ok=false;return false}}
+function ptHtml(p,cid,size,cls){return`<canvas class="pt ${cls||''}" width="${size||88}" height="${size||88}" data-pt="${p.id}" data-c="${cid==null?'':cid}" data-pos="${p.pos||'MF'}"></canvas>`}
+function ptFind(id,cid){if(cid!==''&&cid!=null){const c=C(+cid),p=c&&c.sq&&c.sq.find(x=>x.id===id);if(p)return[p,c]}
+ const u=U();if(u){const p=u.sq.find(x=>x.id===id);if(p)return[p,u]}
+ if(!PT.ix){PT.ix=new Map();for(const c of S.clubs)if(c&&c.sq&&c.sq.length)for(const p of c.sq)PT.ix.set(p.id,[p,c])}
+ const h=PT.ix.get(id);return h&&h[1].sq.indexOf(h[0])>=0?h:null}
+function ptSig(c){if(!c)return'-';let s=PT.sig.get(c.id);if(s==null){const K=c.kits&&c.kits.on?c.kits:null;s=c.id+'|'+c.c1+c.c2+(c.pat||'')+(K?JSON.stringify([K.h,K.g]):'');PT.sig.set(c.id,s)}return s}
+function ptMake(p,c,size){const T=THREE,id=p.id|0,gk=p.pos==='TW',K=c&&c.kits&&c.kits.on?c.kits:null;let kit;
+ if(gk)kit=K?kitFromD(K.g):(g=>({shirt:g,shorts:'#161616',socks:g}))(gkKits(c?c.c1:'#888888','#218743')[0]);
+ else kit=c?kitOf(c,K?K.h.base:c.c1):{shirt:'#5c6670',shorts:'#2b3138',socks:'#5c6670',alt:'#ffffff'};
+ const pp={x:0,y:0,face:Math.PI/2-.42,n:'',gk,vel:0,anim:0,look:[kit,SKIN[(id*7+3)%SKIN.length],HAIR[(id*5+1)%HAIR.length],BOOTS[0]],src:p};
+ const keep=R3.sc;R3.sc=PT.sc;let m;try{m=r3Player(pp,null,c&&!K?(c.pat||'p'):'p',c)}finally{R3.sc=keep}
+ try{m.cur=null;const o=pose0();o.headX=.06;applyPose(m,pp,o,.016);
+  PT.sc.background=new T.Color(mixHex(c?c.c1:'#51606e','#0d1826',.66));const R=192;V3.ren.setPixelRatio(1);V3.ren.setSize(R,R,false);
+  PT.cam.position.set(.1,1.63,1.62);PT.cam.lookAt(0,1.585,0);PT.cam.updateMatrixWorld();V3.ren.render(PT.sc,PT.cam);
+  const [cv,x]=cvs(size,size);x.imageSmoothingQuality='high';x.drawImage(V3.cv,0,0,size,size);return cv}
+ finally{PT.sc.remove(m.g);if(m.sh)PT.sc.remove(m.sh);const shared=new Set(R3.mats.values());for(const mt of new Set(m.mats||[]))if(mt&&!shared.has(mt)){if(mt.map&&mt.map!==R3.fabN)mt.map.dispose();mt.dispose()}}}
+function ptBusy(){return !!(V3.W||UI.kitEd||(typeof MS!=='undefined'&&MS&&!MS.over))}
+function ptPaint(){const L=document.querySelectorAll('canvas[data-pt]');if(!L.length)return;PT.sig.clear();PT.ix=null;
+ for(const el of L){const id=+el.dataset.pt,cid=el.dataset.c;el.removeAttribute('data-pt');const f=ptFind(id,cid),p=f?f[0]:{id,pos:el.dataset.pos},c=f?f[1]:null,sz=el.width>100?192:96,key=id+'~'+sz+'~'+ptSig(c);
+  el.dataset.ptk=key;const hit=PT.cache.get(key);if(hit){el.getContext('2d').drawImage(hit,0,0,el.width,el.height);el.classList.add('ok')}else if(!PT.q.some(j=>j.key===key))PT.q.push({key,p,c,sz})}
+ if(PT.q.length&&!PT.on){PT.on=1;setTimeout(ptStep,60)}}
+function ptStep(){PT.on=0;if(!PT.q.length)return;if(ptBusy()){PT.on=1;setTimeout(ptStep,700);return}if(!ptScene()){PT.q.length=0;return}
+ const t0=performance.now();while(PT.q.length&&performance.now()-t0<24){const j=PT.q.shift();
+  // only paint what is still on screen; the rest is made when it is asked for again
+  const els=document.querySelectorAll('canvas[data-ptk]');let want=false;for(const el of els)if(el.dataset.ptk===j.key){want=true;break}if(!want)continue;
+  try{const cv=ptMake(j.p,j.c,j.sz);PT.cache.set(j.key,cv);if(PT.cache.size>260)PT.cache.delete(PT.cache.keys().next().value);
+   for(const el of els)if(el.dataset.ptk===j.key){el.getContext('2d').drawImage(cv,0,0,el.width,el.height);el.classList.add('ok')}}catch(e){PT.ok=false;PT.q.length=0;return}}
+ if(PT.q.length){PT.on=1;setTimeout(ptStep,16)}}
+{const r0=render;let lastTab=null;render=function(...a){const r=r0.apply(this,a);try{ptPaint()}catch(e){}
+  try{const k=UI.tab+'|'+(UI.sheet?1:0),m=document.querySelector('main');if(m&&lastTab!==null&&k!==lastTab&&!UI.sheet){m.classList.remove('tabin');void m.offsetWidth;m.classList.add('tabin')}lastTab=k}catch(e){}return r}}
+
+/* ---------- tactics board: the eleven on a pitch ---------- */
+function tacBoard(){const u=U(),xi=uXI(),by=idMap(u);
+ const row=k=>`<div class="tbr">${(xi[k]||[]).map(id=>{const p=by[id];if(!p)return'';const off=p.pos!==k;
+  return`<button class="tbp" data-act="player" data-id="${p.id}">${ptHtml(p,S.user,88)}<i class="tbe" style="background:${p.en>70?'#3ddc84':p.en>45?'#ffd23f':'#ff5a5a'};width:${Math.max(8,p.en*.36)}px"></i><b class="rt ${tier(p.r)}">${p.r}</b><span class="${off?'off':''}">${esc(p.n.split(' ').slice(-1)[0])}</span></button>`}).join('')}</div>`;
+ return`<section class="sec"><div class="tth"><span>Taktiktafel</span><span class="pg">${S.form}</span></div><div class="tboard">${row('ST')}${row('MF')}${row('AB')}${row('TW')}</div></section>`}
+{const vs=vSquad;vSquad=function(){const h=vs.apply(this,arguments);try{const i=h.indexOf('<span>Startelf</span>');if(i<0)return h;const j=h.lastIndexOf('<section',i);return j<0?h:h.slice(0,j)+tacBoard()+h.slice(j)}catch(e){return h}}}
+
+/* ---------- the dressing-room card on the home page ---------- */
+function kabCard(){if(S.user==null)return'';const m=mor(),b=morB(),d=uMatch();let h='';
+ h+=`<div class="kabm"><div class="kabg ${m<35?'bad':m<50?'warn':''}" style="--v:${m}"><b>${m}</b></div><div><h4>Stimmung in der Kabine</h4><div class="fx"><span>${morLbl()}</span> · <span>Wirkung auf die Stärke</span>: ${b>=0?'+':'−'}${Math.abs(b).toFixed(1).replace('.',',')}</div></div></div>`;
+ if(d){const z=bzGet();if(z)h+=`<div class="kabz"><span class="lbl">Bonusziel für dieses Spiel</span><div class="kabzr"><b>${BOZ[z.k][0]}</b><span>Prämie ${fmt(z.rw)}</span></div></div>`;
+  const pk=pkDue();if(pk){const done=S.pk&&S.pk.evi===S.evi&&S.pk.s===S.season;
+   h+=done?`<div class="kabp"><span class="lbl">Pressekonferenz</span><p class="pkq">${PKA[S.pk.a][1]}</p><p class="note" style="margin:0">${PKA[S.pk.a][2]}</p></div>`
+    :`<div class="kabp"><span class="lbl">Pressekonferenz vor dem Spiel</span><p class="pkq">${PKQ[S.evi%PKQ.length]}</p>${Object.entries(PKA).map(([k,[n,q,t]])=>`<button class="pkb" data-act="pkAns" data-a="${k}"><b>${n}</b><span>${q}</span><small>${t}</small></button>`).join('')}</div>`}}
+ return`<section class="sec kab"><div class="card">${h}</div></section>`}
+{const h0=hero;hero=function(){const h=h0.apply(this,arguments);try{return h+kabCard()}catch(e){return h}}}
+function ptBig(p,c){return ptHtml(p,c?c.id:'',160,'ptb')}
+
+{const T={"Knipser": ["Poacher", "Golcü", "Goleador", "Bomber", "Renard des surfaces", "Goleador"], "Trifft häufiger als andere Spieler": ["Scores more often than other players", "Diğer oyunculardan daha sık gol atar", "Marca más a menudo que otros jugadores", "Segna più spesso degli altri", "Marque plus souvent que les autres", "Marca mais vezes do que os outros"], "Spielmacher": ["Playmaker", "Oyun kurucu", "Organizador", "Regista", "Meneur de jeu", "Organizador"], "In der Startelf: mehr Angriffsstärke für die Mannschaft": ["In the starting eleven: more attacking strength for the team", "İlk on birde: takıma daha fazla hücum gücü", "En el once: más fuerza de ataque para el equipo", "Nell’undici titolare: più forza offensiva per la squadra", "Dans le onze : plus de force offensive pour l’équipe", "No onze: mais força de ataque para a equipa"], "Abwehrchef": ["Defensive leader", "Savunma lideri", "Jefe de la defensa", "Leader difensivo", "Patron de la défense", "Patrão da defesa"], "In der Startelf: mehr Abwehrstärke für die Mannschaft": ["In the starting eleven: more defensive strength for the team", "İlk on birde: takıma daha fazla savunma gücü", "En el once: más fuerza defensiva para el equipo", "Nell’undici titolare: più forza difensiva per la squadra", "Dans le onze : plus de force défensive pour l’équipe", "No onze: mais força defensiva para a equipa"], "Rückhalt": ["Safe hands", "Güvenilir kaleci", "Seguro bajo palos", "Sicurezza tra i pali", "Dernier rempart", "Segurança na baliza"], "Führungsspieler": ["Leader", "Lider", "Líder", "Leader", "Leader", "Líder"], "Niederlagen drücken weniger auf die Stimmung": ["Defeats hurt morale less", "Yenilgiler morali daha az bozar", "Las derrotas afectan menos al ánimo", "Le sconfitte pesano meno sul morale", "Les défaites pèsent moins sur le moral", "As derrotas afetam menos o moral"], "Dauerläufer": ["Engine", "Yorulmaz", "Incansable", "Instancabile", "Infatigable", "Incansável"], "Verliert im Spiel weniger Energie": ["Loses less energy in matches", "Maçta daha az enerji kaybeder", "Pierde menos energía en los partidos", "Perde meno energia in partita", "Perd moins d’énergie en match", "Perde menos energia nos jogos"], "Pokalheld": ["Cup hero", "Kupa kahramanı", "Héroe de copa", "Eroe di coppa", "Héros de coupe", "Herói da taça"], "Stärker in Pokalspielen und Derbys": ["Stronger in cup games and derbies", "Kupa maçlarında ve derbilerde daha güçlü", "Más fuerte en partidos de copa y derbis", "Più forte in coppa e nei derby", "Plus fort en coupe et dans les derbys", "Mais forte em jogos de taça e dérbis"], "Publikumsliebling": ["Crowd favourite", "Taraftarın sevgilisi", "Ídolo de la afición", "Beniamino del pubblico", "Chouchou du public", "Ídolo dos adeptos"], "Mehr Zuschauereinnahmen bei Heimspielen": ["More gate income at home games", "İç saha maçlarında daha fazla bilet geliri", "Más ingresos por taquilla en casa", "Più incassi nelle partite in casa", "Plus de recettes aux matchs à domicile", "Mais receita de bilheteira em casa"], "Ø-Note {0}": ["Avg rating {0}", "Ort. not {0}", "Nota media {0}", "Voto medio {0}", "Note moy. {0}", "Nota média {0}"], "{0} Spiel in dieser Saison": ["{0} game this season", "Bu sezon {0} maç", "{0} partido esta temporada", "{0} partita in questa stagione", "{0} match cette saison", "{0} jogo nesta época"], "{0} Spiele in dieser Saison": ["{0} games this season", "Bu sezon {0} maç", "{0} partidos esta temporada", "{0} partite in questa stagione", "{0} matchs cette saison", "{0} jogos nesta época"], "letztes Spiel {0}": ["last game {0}", "son maç {0}", "último partido {0}", "ultima partita {0}", "dernier match {0}", "último jogo {0}"], "Euphorisch": ["Euphoric", "Coşkulu", "Eufórico", "Euforico", "Euphorique", "Eufórico"], "Sehr gut": ["Very good", "Çok iyi", "Muy bueno", "Molto buono", "Très bon", "Muito bom"], "Gut": ["Good", "İyi", "Bueno", "Buono", "Bon", "Bom"], "Angespannt": ["Tense", "Gergin", "Tenso", "Teso", "Tendu", "Tenso"], "Am Boden": ["Rock bottom", "Dipte", "Por los suelos", "A terra", "Au plus bas", "De rastos"], "Gewinne das Spiel": ["Win the match", "Maçı kazan", "Gana el partido", "Vinci la partita", "Gagne le match", "Vence o jogo"], "Gewinne mit zwei Toren Unterschied": ["Win by two goals", "İki farkla kazan", "Gana por dos goles", "Vinci con due gol di scarto", "Gagne avec deux buts d’écart", "Vence por dois golos"], "Bleib ohne Gegentor": ["Keep a clean sheet", "Gol yeme", "No encajes goles", "Non subire gol", "Ne concède aucun but", "Não sofras golos"], "Erziele drei Tore": ["Score three goals", "Üç gol at", "Marca tres goles", "Segna tre gol", "Marque trois buts", "Marca três golos"], "Verliere nicht": ["Do not lose", "Kaybetme", "No pierdas", "Non perdere", "Ne perds pas", "Não percas"], "Wie gehen Sie in dieses Spiel?": ["How do you approach this match?", "Bu maça nasıl çıkıyorsunuz?", "¿Cómo afronta este partido?", "Come affronta questa partita?", "Comment abordez-vous ce match ?", "Como encara este jogo?"], "Was erwarten Sie von Ihrer Mannschaft?": ["What do you expect from your team?", "Takımınızdan ne bekliyorsunuz?", "¿Qué espera de su equipo?", "Cosa si aspetta dalla sua squadra?", "Qu’attendez-vous de votre équipe ?", "O que espera da sua equipa?"], "Der Druck ist groß. Was sagen Sie den Fans?": ["The pressure is on. What do you tell the fans?", "Baskı büyük. Taraftarlara ne söylersiniz?", "Hay mucha presión. ¿Qué les dice a los aficionados?", "La pressione è alta. Cosa dice ai tifosi?", "La pression est forte. Que dites-vous aux supporters ?", "A pressão é grande. O que diz aos adeptos?"], "Selbstbewusst": ["Confident", "Kendinden emin", "Con confianza", "Sicuro di sé", "Confiant", "Confiante"], "„Wir gewinnen dieses Spiel.“": ["“We will win this match.”", "“Bu maçı kazanacağız.”", "«Vamos a ganar este partido.»", "«Vinceremo questa partita.»", "« Nous allons gagner ce match. »", "«Vamos ganhar este jogo.»"], "Hebt die Stimmung. Geht das Spiel verloren, kostet es Vertrauen.": ["Lifts morale. If you lose, it costs trust.", "Morali yükseltir. Maç kaybedilirse güven kaybedersin.", "Sube el ánimo. Si pierdes, cuesta confianza.", "Alza il morale. Se perdi, costa fiducia.", "Remonte le moral. En cas de défaite, tu perds de la confiance.", "Levanta o moral. Se perderes, custa confiança."], "Respektvoll": ["Respectful", "Saygılı", "Con respeto", "Rispettoso", "Respectueux", "Respeitoso"], "„Der Gegner ist stark, wir sind vorbereitet.“": ["“The opponent is strong, we are prepared.”", "“Rakip güçlü, biz hazırız.”", "«El rival es fuerte, estamos preparados.»", "«L’avversario è forte, siamo pronti.»", "« L’adversaire est fort, nous sommes prêts. »", "«O adversário é forte, estamos preparados.»"], "Der Vorstand schätzt die ruhigen Töne.": ["The board appreciates the calm words.", "Yönetim sakin tavrı takdir eder.", "La directiva agradece el tono tranquilo.", "La dirigenza apprezza i toni pacati.", "La direction apprécie le ton posé.", "A direção aprecia o tom calmo."], "Provokant": ["Provocative", "Kışkırtıcı", "Provocador", "Provocatorio", "Provocateur", "Provocador"], "„Die sollen sich warm anziehen.“": ["“They had better be ready for us.”", "“Bize hazır olsunlar.”", "«Que se preparen.»", "«Che si preparino.»", "« Qu’ils se préparent. »", "«Eles que se preparem.»"], "Heizt Fans und Kabine an – aber auch den Gegner.": ["Fires up fans and dressing room – but the opponent too.", "Taraftarı ve soyunma odasını ateşler – ama rakibi de.", "Enciende a la afición y al vestuario, pero también al rival.", "Carica tifosi e spogliatoio, ma anche l’avversario.", "Chauffe les supporters et le vestiaire – mais aussi l’adversaire.", "Incendeia adeptos e balneário – mas também o adversário."], "Bonusziel erreicht. Prämie {0}.": ["Bonus objective achieved. Bonus {0}.", "Bonus hedefe ulaşıldı. Prim {0}.", "Objetivo extra conseguido. Prima {0}.", "Obiettivo bonus raggiunto. Premio {0}.", "Objectif bonus atteint. Prime {0}.", "Objetivo bónus alcançado. Prémio {0}."], "Bonusziel erreicht.": ["Bonus objective achieved.", "Bonus hedefe ulaşıldı.", "Objetivo extra conseguido.", "Obiettivo bonus raggiunto.", "Objectif bonus atteint.", "Objetivo bónus alcançado."], "Bonusziel erreicht": ["Bonus objective achieved", "Bonus hedefe ulaşıldı", "Objetivo extra conseguido", "Obiettivo bonus raggiunto", "Objectif bonus atteint", "Objetivo bónus alcançado"], "Bonusziel verfehlt": ["Bonus objective missed", "Bonus hedef kaçtı", "Objetivo extra fallado", "Obiettivo bonus mancato", "Objectif bonus manqué", "Objetivo bónus falhado"], "Prämie {0}.": ["Bonus {0}.", "Prim {0}.", "Prima {0}.", "Premio {0}.", "Prime {0}.", "Prémio {0}."], "Prämie {0}": ["Bonus {0}", "Prim {0}", "Prima {0}", "Premio {0}", "Prime {0}", "Prémio {0}"], "Bonusziele": ["Bonus objectives", "Bonus hedefler", "Objetivos extra", "Obiettivi bonus", "Objectifs bonus", "Objetivos bónus"], "Loben": ["Praise", "Öv", "Elogiar", "Lodare", "Féliciter", "Elogiar"], "„Genau so weiter!“": ["“Keep going just like that!”", "“Aynen böyle devam!”", "«¡Seguid así!»", "«Avanti così!»", "« Continuez comme ça ! »", "«Continuem assim!»"], "Ruhig bleiben": ["Stay calm", "Sakin kal", "Mantener la calma", "Restare calmi", "Rester calme", "Manter a calma"], "„Wir bleiben bei unserem Plan.“": ["“We stick to our plan.”", "“Planımıza sadık kalıyoruz.”", "«Seguimos con nuestro plan.»", "«Restiamo fedeli al piano.»", "« On s’en tient à notre plan. »", "«Mantemos o nosso plano.»"], "Laut werden": ["Raise your voice", "Sesini yükselt", "Levantar la voz", "Alzare la voce", "Hausser le ton", "Levantar a voz"], "„Das reicht nicht!“": ["“That is not good enough!”", "“Bu yetmez!”", "«¡Esto no basta!»", "«Così non basta!»", "« Ça ne suffit pas ! »", "«Isto não chega!»"], "Ihr führt zur Pause.": ["You lead at the break.", "Devreyi önde kapattınız.", "Vais ganando al descanso.", "Siete in vantaggio all’intervallo.", "Vous menez à la pause.", "Estão a ganhar ao intervalo."], "Ihr liegt zur Pause zurück.": ["You are behind at the break.", "Devreyi geride kapattınız.", "Vais perdiendo al descanso.", "Siete in svantaggio all’intervallo.", "Vous êtes menés à la pause.", "Estão a perder ao intervalo."], "Zur Pause steht es unentschieden.": ["It is level at the break.", "Devre berabere bitti.", "Empate al descanso.", "Parità all’intervallo.", "Égalité à la pause.", "Empate ao intervalo."], "Halbzeit": ["Half-time", "Devre arası", "Descanso", "Intervallo", "Mi-temps", "Intervalo"], "Kabinenansprache": ["Team talk", "Soyunma odası konuşması", "Charla en el vestuario", "Discorso negli spogliatoi", "Causerie", "Palestra no balneário"], "Stimmung": ["Morale", "Moral", "Ánimo", "Morale", "Moral", "Moral"], "Die Mannschaft nimmt das Lob mit auf den Platz.": ["The team takes the praise out onto the pitch.", "Takım övgüyü sahaya taşıyor.", "El equipo se lleva el elogio al campo.", "La squadra porta l’elogio in campo.", "L’équipe emporte les compliments sur le terrain.", "A equipa leva o elogio para o relvado."], "Lob beim Rückstand – einige wirken ratlos.": ["Praise while behind – some look puzzled.", "Gerideyken övgü – bazıları şaşkın.", "Elogios perdiendo: algunos parecen desconcertados.", "Elogi in svantaggio: alcuni sembrano perplessi.", "Des compliments alors qu’on est menés – certains semblent perdus.", "Elogios a perder – alguns parecem confusos."], "Die Mannschaft wirkt gefasst und geht konzentriert in die zweite Halbzeit.": ["The team looks composed and goes into the second half focused.", "Takım sakin görünüyor ve ikinci yarıya konsantre çıkıyor.", "El equipo parece sereno y sale concentrado a la segunda parte.", "La squadra appare composta ed entra concentrata nel secondo tempo.", "L’équipe semble sereine et aborde la seconde période concentrée.", "A equipa parece serena e entra concentrada na segunda parte."], "Die Ansprache sitzt – die Mannschaft kommt wie verwandelt aus der Kabine.": ["The talk hits home – the team comes out transformed.", "Konuşma etkili oldu – takım bambaşka çıkıyor.", "La charla surte efecto: el equipo sale transformado.", "Il discorso funziona: la squadra esce trasformata.", "La causerie fait mouche – l’équipe revient transformée.", "A palestra resulta – a equipa regressa transformada."], "Laute Worte bei einer Führung – die Mannschaft ist verunsichert.": ["Harsh words while leading – the team is unsettled.", "Öndeyken sert sözler – takım tedirgin.", "Gritos yendo por delante: el equipo está inseguro.", "Urla in vantaggio: la squadra è insicura.", "Des cris alors qu’on mène – l’équipe est déstabilisée.", "Gritos a ganhar – a equipa fica insegura."], "Die laute Ansprache verpufft, einige Spieler wirken verunsichert.": ["The loud talk falls flat, some players look unsettled.", "Sert konuşma işe yaramadı, bazı oyuncular tedirgin.", "La bronca no surte efecto; algunos jugadores parecen inseguros.", "La sfuriata non funziona, alcuni giocatori sembrano insicuri.", "Le coup de gueule tombe à plat, certains joueurs semblent déstabilisés.", "O raspanete não resulta, alguns jogadores parecem inseguros."], "Spieler des Spiels": ["Man of the match", "Maçın oyuncusu", "Jugador del partido", "Migliore in campo", "Homme du match", "Homem do jogo"], "Note {0}": ["Rating {0}", "Not {0}", "Nota {0}", "Voto {0}", "Note {0}", "Nota {0}"], "Auszeichnungen": ["Awards", "Ödüller", "Premios", "Premi", "Distinctions", "Prémios"], "Spieler der Saison": ["Player of the season", "Sezonun oyuncusu", "Jugador de la temporada", "Giocatore della stagione", "Joueur de la saison", "Jogador da época"], "Talent der Saison": ["Talent of the season", "Sezonun yeteneği", "Talento de la temporada", "Talento della stagione", "Révélation de la saison", "Revelação da época"], "Torschützenkönig der Liga": ["League top scorer", "Ligin gol kralı", "Máximo goleador de la liga", "Capocannoniere del campionato", "Meilleur buteur du championnat", "Melhor marcador da liga"], "Ø-Note {0} in {1} Spielen": ["Avg rating {0} in {1} games", "{1} maçta ort. not {0}", "Nota media {0} en {1} partidos", "Voto medio {0} in {1} partite", "Note moy. {0} en {1} matchs", "Nota média {0} em {1} jogos"], "Taktiktafel": ["Tactics board", "Taktik tahtası", "Pizarra táctica", "Lavagna tattica", "Tableau tactique", "Quadro tático"], "Stimmung in der Kabine": ["Dressing-room morale", "Soyunma odası morali", "Ánimo del vestuario", "Morale dello spogliatoio", "Moral du vestiaire", "Moral do balneário"], "Wirkung auf die Stärke": ["Effect on strength", "Güce etkisi", "Efecto en la fuerza", "Effetto sulla forza", "Effet sur la force", "Efeito na força"], "Bonusziel für dieses Spiel": ["Bonus objective for this match", "Bu maç için bonus hedef", "Objetivo extra para este partido", "Obiettivo bonus per questa partita", "Objectif bonus pour ce match", "Objetivo bónus para este jogo"], "Pressekonferenz": ["Press conference", "Basın toplantısı", "Rueda de prensa", "Conferenza stampa", "Conférence de presse", "Conferência de imprensa"], "Pressekonferenz vor dem Spiel": ["Press conference before the match", "Maç öncesi basın toplantısı", "Rueda de prensa previa", "Conferenza stampa prima della partita", "Conférence de presse d’avant-match", "Conferência de imprensa antes do jogo"]};for(const k in T)if(!(k in I18N_D))I18N_D[k]=T[k]}try{I18N.ex=null;I18N.cache.clear()}catch(e){}
 /* ---------- boot ---------- */
 function boot(data){S=(data&&data.S)||load();if(!S)S=newWorld();render()}
 try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}

@@ -11,6 +11,8 @@
  */
 (function () {
   'use strict';
+  // Only accept the Social Reward host app (web, iOS, Android); the local dev host only when the game itself runs locally.
+  const HOST_ORIGINS = ['https://play.socialrewardcoin.com', 'capacitor://localhost', 'https://localhost'].concat(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:5173'] : []);
   if (!window.SocialReward) return;
 
   var sr = null;
@@ -155,7 +157,7 @@
 
   hook();
 
-  window.SocialReward.init({ timeout: 3000 }).then(function (client) {
+  window.SocialReward.init({ timeout: 3000, hostOrigins: HOST_ORIGINS }).then(function (client) {
     sr = client;
     if (!on()) return;
     document.documentElement.classList.add('in-platform');

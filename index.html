@@ -11574,6 +11574,9 @@ function boot(data){S=(data&&data.S)||load();if(!S)S=newWorld();render()}
 try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);else boot((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 </script>
+<!-- Social Reward: verbindet sich nur, wenn das Spiel in der Social-Reward-App läuft -->
+<script src="social-reward-sdk.js"></script>
+<script src="social-reward.js"></script>
 
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
